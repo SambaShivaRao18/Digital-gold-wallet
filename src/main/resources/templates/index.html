@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Digital Gold Wallet: a master-detail management system for users, vendors, payments and gold records.">
+    <title>Digital Gold Wallet | Home</title>
+    <th:block th:replace="~{fragments/header :: headResources}"></th:block>
+</head>
+<body class="app-body">
+
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main class="app-main" id="main-content">
+
+    <!-- Introduction -->
+    <section class="home-hero">
+        <div class="container">
+            <h1 class="home-hero__title">Digital Gold Wallet</h1>
+            <p class="home-hero__subtitle">Master-Detail Management System</p>
+            <p class="home-hero__text">
+                Manage users, vendors and their related records in one place. Each module lists
+                its main records, with search and pagination, and opens a details page showing
+                the selected record together with its related child records. Financial and
+                transaction history stays read-only.
+            </p>
+        </div>
+    </section>
+
+    <!--
+        Module links
+        ------------
+        PROVISIONAL ROUTES: confirm each one against the @RequestMapping / @GetMapping
+        in the matching controller. Template folder names do not decide these URLs.
+
+          Shiva     /vendors
+          Sahil     /physical-gold
+          Omkar     /transaction-history
+          Rabin     /payments
+          Himanshu  /virtual-gold
+    -->
+    <section class="home-modules" aria-labelledby="modules-heading">
+        <div class="container">
+            <h2 class="section-title" id="modules-heading">Explore Project Modules</h2>
+            <p class="section-lead">Select a team member to open their module.</p>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-4 justify-content-center">
+
+                <!-- Shiva: Vendor Management -->
+                <div class="col">
+                    <a class="member-card" th:href="@{/vendors}">
+                        <img class="member-card__photo" th:src="@{/images/shiva.jpg}"
+                             alt="Photograph of Shiva" width="400" height="400" loading="lazy">
+                        <div class="member-card__body">
+                            <h3 class="member-card__name">Shiva</h3>
+                            <p class="member-card__module">Vendor Management</p>
+                            <p class="member-card__desc">Manage gold vendors and their branches.</p>
+                            <p class="member-card__tables">Vendors / Vendor branches</p>
+                            <span class="member-card__cta">Open module</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Sahil: Physical Gold Transactions -->
+                <div class="col">
+                    <a class="member-card" th:href="@{/physical-gold}">
+                        <img class="member-card__photo" th:src="@{/images/sahil.jpg}"
+                             alt="Photograph of Sahil" width="400" height="400" loading="lazy">
+                        <div class="member-card__body">
+                            <h3 class="member-card__name">Sahil</h3>
+                            <p class="member-card__module">Physical Gold Transactions</p>
+                            <p class="member-card__desc">Review each user's physical gold transactions.</p>
+                            <p class="member-card__tables">Users / Physical gold transactions</p>
+                            <span class="member-card__cta">Open module</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Omkar: Transaction History -->
+                <div class="col">
+                    <a class="member-card" th:href="@{/transaction-history}">
+                        <img class="member-card__photo" th:src="@{/images/omkar.jpg}"
+                             alt="Photograph of Omkar" width="400" height="400" loading="lazy">
+                        <div class="member-card__body">
+                            <h3 class="member-card__name">Omkar</h3>
+                            <p class="member-card__module">Transaction History</p>
+                            <p class="member-card__desc">Browse each user's gold transaction history.</p>
+                            <p class="member-card__tables">Users / Transaction history</p>
+                            <span class="member-card__cta">Open module</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Rabin: Payment Management -->
+                <div class="col">
+                    <a class="member-card" th:href="@{/payments}">
+                        <img class="member-card__photo" th:src="@{/images/rabin.jpg}"
+                             alt="Photograph of Rabin" width="400" height="400" loading="lazy">
+                        <div class="member-card__body">
+                            <h3 class="member-card__name">Rabin</h3>
+                            <p class="member-card__module">Payment Management</p>
+                            <p class="member-card__desc">View each user's wallet payments.</p>
+                            <p class="member-card__tables">Users / Payments</p>
+                            <span class="member-card__cta">Open module</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Himanshu: Virtual Gold Holdings -->
+                <div class="col">
+                    <a class="member-card" th:href="@{/virtual-gold}">
+                        <img class="member-card__photo" th:src="@{/images/himanshu.jpg}"
+                             alt="Photograph of Himanshu" width="400" height="400" loading="lazy">
+                        <div class="member-card__body">
+                            <h3 class="member-card__name">Himanshu</h3>
+                            <p class="member-card__module">Virtual Gold Holdings</p>
+                            <p class="member-card__desc">Track each user's virtual gold holdings.</p>
+                            <p class="member-card__tables">Users / Virtual gold holdings</p>
+                            <span class="member-card__cta">Open module</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+</body>
+</html>
