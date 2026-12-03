@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Footer fragment</title>
+</head>
+<body>
+ 
+    Usage (last element inside <body>):
+ 
+        <th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+ 
+    Pages must use <body class="app-body"> and <main class="app-main" id="main-content">
+    so the footer stays at the bottom of the viewport on short pages.
+-->
+<footer class="site-footer" th:fragment="siteFooter">
+    <div class="container">
+        <div class="site-footer__top">
+            <div class="site-footer__about">
+                <p class="site-footer__title">Digital Gold Wallet</p>
+                <p class="site-footer__text">
+                    A master-detail management system for users, vendors, payments,
+                    gold holdings and transaction records.
+                </p>
+            </div>
+            <p class="site-footer__team">
+                Team project by Shiva, Rabin, Omkar, Sahil and Himanshu.
+            </p>
+        </div>
+        <p class="site-footer__copy">
+            &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2026</span>
+            Digital Gold Wallet. All rights reserved.
+        </p>
+    </div>
+</footer>
+</body>
+</html>
