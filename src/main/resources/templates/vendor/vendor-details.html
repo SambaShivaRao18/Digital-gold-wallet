@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Details | Digital Gold Wallet</title>
+
+    <th:block th:replace="~{fragments/header :: headResources}"></th:block>
+</head>
+
+<body class="app-body">
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<main class="app-main">
+    <div class="container py-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Vendor Details</h2>
+                <p class="text-muted mb-0">
+                    Complete vendor information.
+                </p>
+            </div>
+
+            <a th:href="@{/vendors}" class="btn btn-outline-secondary">
+                Back to Vendors
+            </a>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h4 class="mb-4 text-dark"
+                    th:text="${vendor.vendorName}">
+                </h4>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Contact Person</label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.contactPersonName != null
+                                ? vendor.contactPersonName : 'N/A'}">
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Contact Email</label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.contactEmail != null
+                                ? vendor.contactEmail : 'N/A'}">
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Contact Phone</label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.contactPhone != null
+                                ? vendor.contactPhone : 'N/A'}">
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Website</label>
+                        <p>
+                            <a th:if="${vendor.websiteUrl != null
+                                and !#strings.isEmpty(vendor.websiteUrl)}"
+                               th:href="${vendor.websiteUrl}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-sm btn-outline-warning">
+                                Visit Website
+                            </a>
+
+                            <span th:unless="${vendor.websiteUrl != null
+                                and !#strings.isEmpty(vendor.websiteUrl)}"
+                                  class="text-muted">
+                                N/A
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">
+                            Total Gold Quantity
+                        </label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.totalGoldQuantity}">
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">
+                            Current Gold Price
+                        </label>
+                        <p class="fw-semibold">
+                            ₹<span th:text="${vendor.currentGoldPrice}"></span>
+                        </p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-muted small">Description</label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.description != null
+                                ? vendor.description : 'N/A'}">
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Created At</label>
+                        <p class="fw-semibold"
+                           th:text="${vendor.createdAt != null
+                                ? #temporals.format(vendor.createdAt, 'dd-MM-yyyy HH:mm')
+                                : 'N/A'}">
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <a th:href="@{/vendors/{id}/edit(id=${vendor.vendorId})}"
+                   class="btn btn-warning">
+                    Edit Vendor
+                </a>
+
+                <a th:href="@{/vendors}"
+                   class="btn btn-outline-secondary">
+                    Back
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

@@ -437,3 +437,51 @@ button:focus-visible,
         transform: none;
     }
 }
+
+
+/* Team member cards */
+.member-card {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    text-decoration: none;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Uniform photo frame */
+.member-card__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Compact card content */
+.member-card__body {
+    padding: 14px 8px 16px;
+}
+
+.member-card__name {
+    margin: 0 0 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #17243a;
+}
+
+.member-card__module {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #b08a36;
+}
