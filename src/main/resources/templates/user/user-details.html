@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>User Details | Digital Gold Wallet</title>
+
+    <th:block th:replace="~{fragments/header :: headResources}"></th:block>
+</head>
+
+<body class="app-body">
+
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main class="app-main container py-4" id="main-content">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+        <div>
+            <h1 class="h2 mb-1">User Details</h1>
+
+            <p class="text-secondary mb-0"
+               th:text="${user.name}">
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a class="btn btn-warning"
+               th:href="@{/users/{id}/edit(id=${user.userId})}">
+                Update
+            </a>
+
+            <a class="btn btn-outline-secondary"
+               th:href="@{/users}">
+                Back to Users
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-3">Name</dt>
+                <dd class="col-sm-9" th:text="${user.name}"></dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9" th:text="${user.email}"></dd>
+
+                <dt class="col-sm-3">Street</dt>
+                <dd class="col-sm-9"
+                    th:text="${user.street != null ? user.street : '—'}">
+                </dd>
+
+                <dt class="col-sm-3">City</dt>
+                <dd class="col-sm-9"
+                    th:text="${user.city != null ? user.city : '—'}">
+                </dd>
+
+                <dt class="col-sm-3">State</dt>
+                <dd class="col-sm-9"
+                    th:text="${user.state != null ? user.state : '—'}">
+                </dd>
+
+                <dt class="col-sm-3">Postal Code</dt>
+                <dd class="col-sm-9"
+                    th:text="${user.postalCode != null ? user.postalCode : '—'}">
+                </dd>
+
+                <dt class="col-sm-3">Country</dt>
+                <dd class="col-sm-9"
+                    th:text="${user.country != null ? user.country : '—'}">
+                </dd>
+
+                <dt class="col-sm-3">Wallet Balance</dt>
+                <dd class="col-sm-9" th:text="${user.balance}"></dd>
+
+                <dt class="col-sm-3">Created At</dt>
+                <dd class="col-sm-9" th:text="${user.createdAt}"></dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <p class="text-secondary mt-3">
+        Related transaction, payment and gold-holding records
+        are available in their respective modules.
+    </p>
+
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+</body>
+</html>

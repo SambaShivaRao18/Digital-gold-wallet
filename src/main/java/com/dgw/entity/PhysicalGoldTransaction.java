@@ -29,7 +29,7 @@ public class PhysicalGoldTransaction {
     @JoinColumn(name = "branch_id")
     private VendorBranch branch;
 
-    @Column(name = "quantity", precision = 10, scale = 2)
+    @Column(name = "quantity", precision = 18, scale = 2)
     private BigDecimal quantity;
 
     @ManyToOne(fetch = FetchType.LAZY)
