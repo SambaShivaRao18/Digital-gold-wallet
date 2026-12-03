@@ -16,21 +16,15 @@ public class UserMapper {
 
         user.setName(request.getName().trim());
         user.setEmail(request.getEmail().trim().toLowerCase());
-
         user.setAddress(address);
 
         return user;
     }
 
-    public void updateEntity(
-            User user,
-            UserRequest request,
-            Address address
-    ) {
+    public void updateEntity(User user, UserRequest request, Address address) {
 
         user.setName(request.getName().trim());
         user.setEmail(request.getEmail().trim().toLowerCase());
-
         user.setAddress(address);
     }
 
@@ -47,6 +41,7 @@ public class UserMapper {
         Address address = user.getAddress();
 
         if (address != null) {
+
             response.setAddressId(address.getAddressId());
             response.setStreet(address.getStreet());
             response.setCity(address.getCity());
