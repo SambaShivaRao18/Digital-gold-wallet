@@ -59,19 +59,7 @@ Desktop.ini
 *.swo
 
 
-src/main/java/com/dgw/Controller/UserController.java
-src/main/java/com/dgw/dto/request/UserRequest.java
-src/main/java/com/dgw/dto/response/UserResponse.java
-src/main/java/com/dgw/exception/GlobalExceptionHandler.java
-src/main/java/com/dgw/exception/InvalidRequestException.java
-src/main/java/com/dgw/exception/ResourceNotFoundException.java
 
-src/main/java/com/dgw/mapper/UserMapper.java
-src/main/java/com/dgw/repository/UserRepository.java
-src/main/java/com/dgw/repository/AddressRepository.java
-
-src/main/java/com/dgw/service/impl/UserServiceImpl.java
-src/main/java/com/dgw/service/UserService.java
 
 
 
