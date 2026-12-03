@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${formTitle} + ' | Digital Gold Wallet'">
+        User Form
+    </title>
+
+    <th:block th:replace="~{fragments/header :: headResources}"></th:block>
+</head>
+
+<body class="app-body">
+
+<th:block th:replace="~{fragments/header :: siteHeader}"></th:block>
+
+<main class="app-main container py-4" id="main-content">
+
+    <div class="mb-4">
+        <h1 class="h2 mb-1" th:text="${formTitle}">User Form</h1>
+
+        <p class="text-secondary mb-0">
+            Enter the user's master information.
+        </p>
+    </div>
+
+    <form class="card shadow-sm border-0"
+          method="post"
+          th:action="${formAction}"
+          th:object="${userRequest}">
+
+        <div class="card-body">
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label" for="name">Name</label>
+
+                <input class="form-control"
+                       id="name"
+                       type="text"
+                       th:field="*{name}"
+                       maxlength="100"
+                       required>
+
+                <div class="text-danger small"
+                     th:errors="*{name}"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+
+                <input class="form-control"
+                       id="email"
+                       type="email"
+                       th:field="*{email}"
+                       maxlength="100"
+                       required>
+
+                <div class="text-danger small"
+                     th:errors="*{email}"></div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+
+                <h5 class="mb-3">Address Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label" for="street">Street</label>
+
+                    <input class="form-control"
+                           id="street"
+                           type="text"
+                           th:field="*{street}"
+                           maxlength="255"
+                           required>
+
+                    <div class="text-danger small"
+                         th:errors="*{street}"></div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="city">City</label>
+
+                        <input class="form-control"
+                               id="city"
+                               type="text"
+                               th:field="*{city}"
+                               maxlength="100"
+                               required>
+
+                        <div class="text-danger small"
+                             th:errors="*{city}"></div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="state">State</label>
+
+                        <input class="form-control"
+                               id="state"
+                               type="text"
+                               th:field="*{state}"
+                               maxlength="100"
+                               required>
+
+                        <div class="text-danger small"
+                             th:errors="*{state}"></div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="postalCode">
+                            Postal Code
+                        </label>
+
+                        <input class="form-control"
+                               id="postalCode"
+                               type="text"
+                               th:field="*{postalCode}"
+                               maxlength="20">
+
+                        <div class="text-danger small"
+                             th:errors="*{postalCode}"></div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="country">Country</label>
+
+                        <input class="form-control"
+                               id="country"
+                               type="text"
+                               th:field="*{country}"
+                               maxlength="100"
+                               required>
+
+                        <div class="text-danger small"
+                             th:errors="*{country}"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="small text-secondary mb-0">
+                Wallet balance cannot be modified from this form.
+            </p>
+
+        </div>
+
+        <div class="card-footer bg-white d-flex gap-2 justify-content-end">
+
+            <a class="btn btn-outline-secondary"
+               th:href="@{/users}">
+                Cancel
+            </a>
+
+            <button class="btn btn-warning" type="submit">
+                Save User
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<th:block th:replace="~{fragments/footer :: siteFooter}"></th:block>
+
+</body>
+</html>
