@@ -14,6 +14,7 @@ public final class PaginationUtil {
     private PaginationUtil() {
     }
 
+    // Existing method - preserves user pagination behavior
     public static Pageable createPageable(
             int page,
             int size,
@@ -36,6 +37,33 @@ public final class PaginationUtil {
                 safePage,
                 safeSize,
                 Sort.by(Sort.Direction.DESC, safeSortField)
+        );
+    }
+
+    // Overloaded method for other modules
+    public static Pageable createPageable(
+            int page,
+            int size,
+            String sortField,
+            Set<String> allowedSortFields,
+            Sort.Direction direction
+    ) {
+
+        int safePage = Math.max(page, 0);
+
+        int safeSize = ALLOWED_PAGE_SIZES.contains(size)
+                ? size
+                : 10;
+
+        String safeSortField =
+                allowedSortFields.contains(sortField)
+                        ? sortField
+                        : allowedSortFields.iterator().next();
+
+        return PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(direction, safeSortField)
         );
     }
 }
